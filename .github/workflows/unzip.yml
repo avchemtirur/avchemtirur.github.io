@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - '**/av-chem-website*.zip'
+      - '.github/workflows/unzip.yml'
   workflow_dispatch:
 permissions:
   contents: write
