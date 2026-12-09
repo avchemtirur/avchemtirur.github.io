@@ -130,3 +130,5 @@ figure.gi figcaption{padding:12px 14px;font-size:14px;color:var(--mut)}
 .pcards img{height:170px;width:auto;margin:0 auto;object-fit:contain}
 .pcards b{font-size:18px}.pcards span{color:var(--mut);font-size:14.5px}
 picture{display:contents}
+.vid{width:100%;height:auto;aspect-ratio:16/9;background:#1a0b2e;display:block;border-radius:3px}
+.bnr{background:var(--bg);color:#fff;border-radius:3px;overflow:hidden}.bnr img{width:100%;height:auto;display:block}.bnr .cap{padding:12px 16px;font-weight:600}
