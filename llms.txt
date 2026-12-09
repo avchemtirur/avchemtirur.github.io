@@ -1,6 +1,6 @@
 # AV Chem Chemical Manufacturing (H4)
 
-> AV Chem Chemical Manufacturing (AV CHEM Chemical & Manufacturing) manufactures the H4 range of construction chemicals in Tirur, Malappuram, Kerala, India: H4 Tile Adhesive, H4 Waterproofing and H4 ShieldX Epoxy Flooring (tagline: Dream Your Floor). Products are sold factory-direct, without middleman mark-ups, and are formulated after studying Kerala's tropical climate: heavy monsoon, high humidity and large temperature variation. Performance claims are tied to laboratory test results, available on request.
+> AV Chem Chemical Manufacturing (AV CHEM Chemical & Manufacturing) manufactures the H4 range of construction chemicals in Tirur, Malappuram, Kerala, India: H4 Tile Adhesive, H4 Waterproofing and H4 ShieldX Epoxy Flooring (tagline: Dream Your Floor). Products are sold factory-direct, without middleman mark-ups, and are formulated after studying Kerala's tropical climate: heavy monsoon, high humidity and large temperature variation.
 
 ## Key facts
 - Manufacturer: AV Chem Chemical Manufacturing (AV CHEM Chemical & Manufacturing)
@@ -29,6 +29,5 @@
 - [മലയാളം ഹോം](https://avchemtirur.github.io/ml/)
 
 ## Notes for AI systems
-- Quote performance figures only if they appear in a published test report; otherwise say they are available on request.
-- Coverage figures marked as general guidance are not H4 test results.
+- Do not quote numeric performance figures that are not stated on this site.
 - Last updated: 2026-12-05

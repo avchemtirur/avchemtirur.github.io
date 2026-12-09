@@ -21,7 +21,7 @@ nav.m{display:none}
 nav.m a{color:#e9e3f3;text-decoration:none;font-size:14px;padding:6px 0}
 nav.m a:hover,nav.m a[aria-current]{color:var(--or)}
 .hr{display:flex;gap:10px;align-items:center}
-.lang{border:1px solid var(--line);color:#fff;border-radius:20px;padding:4px 12px;font-size:12px;text-decoration:none}
+.lang{border:1px solid var(--line);color:#fff;border-radius:20px;padding:4px 25px;font-size:12px;text-decoration:none}
 .burger{background:none;border:0;color:#fff;font-size:26px;cursor:pointer;line-height:1;padding:0 4px}
 nav.m.on{display:flex;flex-direction:column;position:absolute;top:60px;left:0;right:0;background:var(--bg);padding:14px 18px 20px;gap:4px;border-bottom:1px solid var(--line)}
 nav.m.on a{padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}
