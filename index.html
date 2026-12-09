@@ -303,6 +303,30 @@ footer{background:var(--panel);color:#fff;overflow:hidden}
 .hctl button{background:none;border:0;border-bottom:1px solid var(--or);color:#fff;font:inherit;letter-spacing:1.2px;text-transform:uppercase;cursor:pointer;padding-bottom:2px}
 .hctl button:hover{color:var(--or)}
 @media(max-width:899px){.hp{right:auto;left:50%;top:calc(84px + 2.8svh);bottom:auto;height:27.5svh;max-width:77%;transform:translateX(-50%) scale(1.22)}.hs.on .hp{transform:translateX(-50%) scale(1)}#hcap{display:none}.hctl{right:76px}}
+
+.hp{display:none!important}
+.hs{transition-duration:.9s!important}
+.cf{position:absolute;z-index:3;right:1%;width:42%;bottom:6%;height:60%;perspective:1000px;pointer-events:none;opacity:0;transition:opacity .6s;--dx:11vw}
+.cf.on{opacity:1}
+.ci{position:absolute;left:50%;top:0;height:100%;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.65,0,.2,1),opacity .9s;transform:translateX(-50%) translateX(calc(var(--o,0)*var(--dx))) rotateY(calc(var(--o,0)*-36deg)) scale(calc(1 - var(--a,0)*.36));opacity:calc(1 - var(--a,0)*.5)}
+.ci.nt{transition:none}
+.ci .pi{position:relative;height:100%}
+.ci img{height:100%;width:auto;display:block;filter:drop-shadow(0 26px 30px rgba(0,0,0,.5))}
+.ci .sh{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:8px}
+.ci .sh::after{content:"";position:absolute;top:-10%;bottom:-10%;width:34%;left:-50%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);opacity:0}
+.ci .rp{position:absolute;left:50%;bottom:4%;width:60%;aspect-ratio:2/1;border:2px solid rgba(120,190,255,.7);border-radius:50%;transform:translateX(-50%) scale(.2);opacity:0;pointer-events:none}
+.ci.c[data-k="0"] .pi{animation:aTile 1.1s cubic-bezier(.2,.9,.3,1.2) both}
+.ci.c[data-k="1"] .pi{animation:aWater 1.2s cubic-bezier(.2,.8,.3,1) both}
+.ci.c[data-k="1"] .rp{animation:aRip 1.4s ease-out .25s both}
+.ci.c[data-k="2"] .pi{animation:aEpoxy 1.2s cubic-bezier(.2,.8,.2,1) both}
+.ci.c[data-k="2"] .sh::after{animation:aShine 1.4s ease-in-out .5s both}
+@keyframes aTile{0%{transform:rotate(-14deg) translateY(36px) scale(.84)}55%{transform:rotate(5deg) translateY(-10px) scale(1.05)}80%{transform:rotate(-2deg)}100%{transform:none}}
+@keyframes aWater{0%{transform:translateY(54px) scaleY(.88);filter:blur(8px);opacity:.2}55%{transform:translateY(-12px) scaleY(1.05);filter:blur(0);opacity:1}100%{transform:none}}
+@keyframes aRip{0%{transform:translateX(-50%) scale(.2);opacity:.9}100%{transform:translateX(-50%) scale(1.9);opacity:0}}
+@keyframes aEpoxy{0%{transform:rotateY(-85deg) scale(.82);opacity:0}60%{transform:rotateY(8deg) scale(1.03);opacity:1}100%{transform:none}}
+@keyframes aShine{0%{left:-50%;opacity:1}100%{left:130%;opacity:1}}
+@media(max-width:899px){.cf{right:0;left:0;width:auto;top:28svh;bottom:auto;height:28svh;--dx:36vw}}
+@media(prefers-reduced-motion:reduce){.ci .pi,.ci .sh::after,.ci .rp{animation:none!important}.ci{transition:none}}
 /* scroll-expand image */
 .expand{position:relative;height:240vh;background:var(--light)}
 .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center;justify-content:center}
@@ -357,6 +381,7 @@ h2.rv,.sechead h2,.about h2,.why h2,.cta h2,.faqs h2{clip-path:inset(0 0 100% 0)
 <!-- HERO -->
 <section class="hero" id="home">
  <div class="hero-bg" id="herobg"><div class="hslides" id="hslides"></div></div>
+ <div class="cf" id="cf"></div>
  <div class="scrollcue"></div>
  <div class="hctl"><span id="hcnt">01 / 03</span><span id="hcap"></span><div class="dots" id="hdots"></div><button id="hview" type="button">View</button></div>
  <div class="wrap">
@@ -600,8 +625,20 @@ function img(p,alt){return p.img?'<img src="'+p.img+'" alt="'+esc(p.name)+'" one
     if(started){slides[cur].classList.remove('on');slides[cur].classList.add('prev')}
     cur=n;slides[cur].classList.add('on');started=true;
     [].forEach.call(dt.children,function(k,i){k.className=i===cur?'on':''});
-    cap.textContent=T(CONFIG.products[cur].name);cnt.textContent='0'+(cur+1)+' / 0'+slides.length}
-  function auto(){clearInterval(tm);tm=setInterval(function(){go(cur+1)},5200)}
+    cap.textContent=T(CONFIG.products[cur].name);cnt.textContent='0'+(cur+1)+' / 0'+slides.length;cflow()}
+  var cf=$('#cf'),cis=[],prevO=[];
+  CONFIG.products.forEach(function(p,i){var c=document.createElement('div');c.className='ci nt';c.dataset.k=i;
+    c.innerHTML='<div class="pi"><img src="'+p.img+'" alt="'+esc(p.name)+'" onerror="this.style.display=\'none\'"><i class="sh"></i><i class="rp"></i></div>';
+    cf.appendChild(c);cis.push(c)});
+  function cflow(){var n=cis.length;cis.forEach(function(c,i){var o=((cur-i+1)%n+n)%n-1;
+    var jump=prevO[i]===1&&o===-1;
+    if(jump){c.classList.add('nt');c.style.opacity=0}
+    c.style.setProperty('--o',o);c.style.setProperty('--a',Math.abs(o));c.style.zIndex=o===0?3:1;
+    c.classList.toggle('c',o===0);
+    if(jump){void c.offsetWidth;c.classList.remove('nt');c.style.opacity=''}else c.classList.remove('nt');
+    prevO[i]=o});cf.classList.add('on')}
+
+  function auto(){clearInterval(tm);tm=setInterval(function(){go(cur+1)},2000)}
   $('#hview').onclick=function(){openM(cur)};
   setTimeout(function(){go(0);auto()},1100)})();
 // meter
