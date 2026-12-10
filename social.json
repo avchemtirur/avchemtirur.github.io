@@ -1,0 +1,7 @@
+{
+  "_help": "Set \"on\" to true to show a link in the website footer, false to hide it. Save with Commit changes.",
+  "instagram": {"label": "Instagram", "url": "https://www.instagram.com/h4constructionsolutions", "on": false},
+  "facebook": {"label": "Facebook", "url": "https://www.facebook.com/share/1TNvLLd1SM/", "on": false},
+  "youtube": {"label": "YouTube", "url": "https://youtube.com/@h4constructionsolutions", "on": false},
+  "google": {"label": "Google", "url": "https://www.google.com/search?q=AV+CHEM+CHEMICAL+%26+MANUFACTURING", "on": false}
+}
