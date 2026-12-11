@@ -295,7 +295,8 @@ footer{background:var(--panel);color:#fff;overflow:hidden}
 .hs.prev{transform:translateX(100%);z-index:1}
 .hs.rst,.hs.rst .hp{transition:none}
 .hs .bgimg{position:absolute;inset:0;background-size:cover;background-position:center}
-.hs::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(26,11,46,.82),rgba(26,11,46,.2) 72%),linear-gradient(0deg,rgba(26,11,46,.6),transparent 50%)}
+.hs::after{display:none}
+#hslides::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(26,11,46,.7),rgba(26,11,46,.15) 72%),linear-gradient(0deg,rgba(26,11,46,.6),transparent 50%)}
 .hp{position:absolute;z-index:1;right:8%;bottom:6%;height:64%;width:auto;max-width:46%;object-fit:contain;background:none;padding:0;box-shadow:none;filter:drop-shadow(0 28px 34px rgba(0,0,0,.5));transform:scale(1.22);translate:-32vw 0;transition:transform 7s ease-out,translate 1.6s cubic-bezier(.16,1,.3,1)}
 .hs.on .hp{transform:scale(1);translate:0 0}
 .hs.prev .hp{translate:24vw 0}
@@ -319,7 +320,7 @@ footer{background:var(--panel);color:#fff;overflow:hidden}
 .ci.c[data-k="1"] .pi{animation:aWater 1.2s cubic-bezier(.2,.8,.3,1) both}
 .ci.c[data-k="1"] .rp{animation:aRip 1.4s ease-out .25s both}
 .ci.c[data-k="2"] .pi{animation:aEpoxy 1.2s cubic-bezier(.2,.8,.2,1) both}
-.ci.c[data-k="2"] .sh::after{animation:aShine 1.4s ease-in-out .5s both}
+.ci.c .sh::after{animation:aShine 1.4s ease-in-out .5s both}
 @keyframes aTile{0%{transform:rotate(-14deg) translateY(36px) scale(.84)}55%{transform:rotate(5deg) translateY(-10px) scale(1.05)}80%{transform:rotate(-2deg)}100%{transform:none}}
 @keyframes aWater{0%{transform:translateY(54px) scaleY(.88);filter:blur(8px);opacity:.2}55%{transform:translateY(-12px) scaleY(1.05);filter:blur(0);opacity:1}100%{transform:none}}
 @keyframes aRip{0%{transform:translateX(-50%) scale(.2);opacity:.9}100%{transform:translateX(-50%) scale(1.9);opacity:0}}
@@ -327,6 +328,13 @@ footer{background:var(--panel);color:#fff;overflow:hidden}
 @keyframes aShine{0%{left:-50%;opacity:1}100%{left:130%;opacity:1}}
 @media(max-width:899px){.cf{right:0;left:0;width:auto;top:28svh;bottom:auto;height:28svh;--dx:36vw}}
 @media(prefers-reduced-motion:reduce){.ci .pi,.ci .sh::after,.ci .rp{animation:none!important}.ci{transition:none}}
+#hbg{position:absolute;inset:-25%;z-index:0;pointer-events:none;background:radial-gradient(circle at 28% 38%,rgba(37,99,235,.62),transparent 44%),radial-gradient(circle at 74% 34%,rgba(168,36,130,.6),transparent 44%),radial-gradient(circle at 56% 86%,rgba(101,163,13,.5),transparent 44%),radial-gradient(circle at 14% 92%,rgba(251,186,0,.45),transparent 40%),linear-gradient(135deg,#1a0b2e,#2a1247);animation:hbgMove 16s ease-in-out infinite alternate,hbgHue 24s linear infinite}
+@keyframes hbgMove{0%{transform:translate(-5%,-4%) scale(1) rotate(0)}50%{transform:translate(6%,5%) scale(1.18) rotate(9deg)}100%{transform:translate(-4%,6%) scale(1.06) rotate(-7deg)}}
+@keyframes hbgHue{to{filter:hue-rotate(360deg)}}
+.ci.c img{animation:aFloatC 6s ease-in-out 1.4s infinite}
+@keyframes aFloatC{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@media(prefers-reduced-motion:reduce){#hbg,.ci.c img{animation:none!important}}
+
 /* scroll-expand image */
 .expand{position:relative;height:240vh;background:var(--light)}
 .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center;justify-content:center}
@@ -603,7 +611,7 @@ h2.rv,.sechead h2,.about h2,.why h2,.cta h2,.faqs h2{clip-path:inset(0 0 100% 0)
  <div class="mt"><div class="eyebrow">H4 Product</div><h3 id="mh"></h3><p id="mp" style="color:#4b5663"></p><ul id="ml"></ul><a class="btn" id="mc" target="_blank" rel="noopener"><span>Enquire on WhatsApp</span><b>&rarr;</b></a> <a class="btn dk" id="mfull" style="margin-top:10px"><span>View full details</span><b>&rarr;</b></a></div>
 </div></div>
 
-<script src="assets/sheet.js"></script>
+<link rel="stylesheet" href="assets/anim.css"><script src="assets/sheet.js"></script>
 <script>
 /* ===== EDIT HERE ===== */
 var CONFIG = {
@@ -640,8 +648,9 @@ function img(p,alt){return p.img?'<img src="'+p.img+'" alt="'+esc(p.name)+'" one
 // hero image slider (clip reveal)
 (function(){var hs=$('#hslides'),dt=$('#hdots'),cap=$('#hcap'),cnt=$('#hcnt'),slides=[],cur=0,started=false,tm;
   var TINT=[['rgba(37,99,235,.5)','rgba(220,38,38,.32)'],['rgba(101,163,13,.45)','rgba(37,99,235,.32)'],['rgba(168,36,130,.48)','rgba(251,186,0,.34)']];
-  CONFIG.products.forEach(function(p,i){var d=document.createElement('div');d.className='hs';var t=TINT[i%3];
-    d.style.background='radial-gradient(ellipse at 72% 45%,'+t[0]+',transparent 58%),radial-gradient(ellipse at 15% 95%,'+t[1]+',transparent 52%),linear-gradient(135deg,#1a0b2e,#2a1247)';
+  var bgl=document.createElement('div');bgl.id='hbg';hs.appendChild(bgl);
+  CONFIG.products.forEach(function(p,i){var d=document.createElement('div');d.className='hs';
+    
     d.innerHTML=(p.bg?'<div class="bgimg" style="background-image:url('+p.bg+')"></div>':'')+(p.img?'<img class="hp" src="'+p.img+'" alt="'+esc(p.name)+'" onerror="this.style.display=\'none\'">':'');
     hs.appendChild(d);slides.push(d);
     var k=document.createElement('i');k.onclick=function(){go(i);auto()};dt.appendChild(k)});
@@ -675,8 +684,8 @@ function img(p,alt){return p.img?'<img src="'+p.img+'" alt="'+esc(p.name)+'" one
   for(var k=0;k<4;k++)items.forEach(function(t){h+='<span>'+t+'</span>'});$('#mq').innerHTML=h})();
 // product list
 var cnt={product:0,service:0};
-CONFIG.products.forEach(function(p,i){var d=document.createElement('div');d.className='it rv';var pl=$(p.kind==='service'?'#slist':'#plist');cnt[p.kind]++;
-  d.innerHTML='<div class="n">00'+cnt[p.kind]+'.</div><div class="body"><div class="pic">'+img(p)+'</div><div><h3>'+esc(p.name)+'</h3><p style="color:#4b5663;font-size:14px">'+esc(p.short)+'</p></div><ul>'+p.points.map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ul></div><span class="go">&#8599;</span>';
+CONFIG.products.forEach(function(p,i){var d=document.createElement('div');d.className='it rv';d.setAttribute('data-k',i);var pl=$(p.kind==='service'?'#slist':'#plist');cnt[p.kind]++;
+  d.innerHTML='<div class="n">00'+cnt[p.kind]+'.</div><div class="body"><div class="pic" data-a="'+['tile','wp','ep'][i]+'">'+img(p)+'</div><div><h3>'+esc(p.name)+'</h3><p style="color:#4b5663;font-size:14px">'+esc(p.short)+'</p></div><ul>'+p.points.map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ul></div><span class="go">&#8599;</span>';
   d.onclick=function(){openM(i)};pl.appendChild(d)});
 // tiles
 $('#tiles').innerHTML=CONFIG.stats.map(function(s){return'<div class="tile rv"><small>'+esc(s.label)+'</small><b data-v="'+esc(s.value)+'">'+esc(s.value)+'</b><span>'+esc(s.note)+'</span></div>'}).join('');
