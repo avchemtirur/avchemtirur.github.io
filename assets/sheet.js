@@ -1,0 +1,10 @@
+/* Google Sheets link. Paste your Apps Script Web app URL between the quotes, e.g. "https://script.google.com/macros/s/XXXX/exec". Leave empty to keep enquiries WhatsApp-only. */
+window.AV_SHEET_URL = "";
+window.avSave = function (o) {
+  var u = window.AV_SHEET_URL;
+  if (!u) return;
+  var m = { city: "location", pin: "pincode", req: "requirement", l: "location", n: "name", p: "phone", a: "area", m: "message" };
+  var d = { source: location.pathname, page_time: new Date().toISOString() };
+  for (var k in o) d[m[k] || k] = o[k];
+  try { fetch(u, { method: "POST", mode: "no-cors", body: JSON.stringify(d) }); } catch (e) {}
+};
