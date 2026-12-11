@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Indexing dashboard</title>
+<link rel="icon" href="../favicon.ico"><style>
+:root{--bg:#1a0b2e;--card:#26123f;--line:#3d2760;--tx:#f3eefb;--mut:#b8a9d1;--or:#fbba00;--ok:#2fbf71;--no:#e5484d;--un:#8a7aa6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:18px 16px 60px}
+.w{max-width:900px;margin:auto}h1{font-size:24px;margin:0 0 4px}h2{font-size:17px;margin:26px 0 10px;color:var(--or)}p{color:var(--mut);margin:6px 0}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}.c{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.c b{font-size:30px;display:block}.bar{height:8px;background:#3a2459;border-radius:6px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--ok);width:0}
+.row{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}.row .u{font-weight:600;word-break:break-all}
+.ln{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}.ln a{color:var(--or);font-size:13px}
+.st{display:inline-flex;gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}.st button{background:none;border:0;color:var(--mut);padding:6px 10px;font-size:12px}
+.st button.on[data-v=yes]{background:var(--ok);color:#fff}.st button.on[data-v=no]{background:var(--no);color:#fff}.st button.on[data-v=un]{background:var(--un);color:#fff}
+.btn{display:inline-block;background:var(--or);color:#1a0b2e;padding:9px 14px;border-radius:8px;font-weight:700;text-decoration:none;margin:4px 6px 4px 0;font-size:14px}
+.btn.o{background:none;border:1px solid var(--line);color:var(--tx)}.note{font-size:13px;color:var(--mut)}.d{font-size:12px;color:var(--mut);margin-left:auto}
+.fact{display:flex;gap:10px;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0;font-size:14px}.fact span{color:var(--mut)}
+</style></head><body><div class="w">
+<h1>Search indexing dashboard</h1>
+<p>Private page for AV CHEM (not linked from the site, not in the sitemap, noindex). Google and Bing do not give live numbers to a web page, so statuses here are ones you set after checking. They are saved only in this browser.</p>
+<h2>Summary</h2>
+<div class="cards"><div class="c"><small>Google indexed</small><b id="gs">0/0</b><div class="bar"><i id="gb"></i></div></div><div class="c"><small>Bing indexed</small><b id="bs">0/0</b><div class="bar"><i id="bb"></i></div></div></div>
+<h2>Open the real dashboards</h2>
+<a class="btn" href="https://search.google.com/search-console?resource_id=https%3A%2F%2Favchemtirur.github.io%2F" target="_blank" rel="noopener">Google Search Console</a>
+<a class="btn" href="https://search.google.com/search-console/index?resource_id=https%3A%2F%2Favchemtirur.github.io%2F" target="_blank" rel="noopener">Google: Pages (indexing)</a>
+<a class="btn" href="https://search.google.com/search-console/sitemaps?resource_id=https%3A%2F%2Favchemtirur.github.io%2F" target="_blank" rel="noopener">Google: Sitemaps</a>
+<a class="btn o" href="https://www.bing.com/webmasters/home" target="_blank" rel="noopener">Bing Webmaster Tools</a>
+<a class="btn o" href="https://www.bing.com/webmasters/sitemaps" target="_blank" rel="noopener">Bing: Sitemaps</a>
+<p class="note">In Search Console: Indexing, then Pages shows the exact count and reasons. URL Inspection, then Request indexing asks Google to visit one page. In Bing: URL Submission or the sitemap.</p>
+<h2>Pages</h2><p class="note">Tap "Google check" or "Bing check": it opens a site: search. If the page is listed, mark it Indexed.</p>
+<div id="list"></div>
+<h2>Business facts AI and search should show</h2><div id="facts"></div>
+<p class="note">Compare these with what Google Business Profile, Bing Places, ChatGPT, Gemini and Perplexity say about AV CHEM. Where they differ, correct the profile or ask the tool to refresh.</p>
+<div class="ln"><a class="btn o" id="ai1" target="_blank" rel="noopener">Ask Perplexity</a><a class="btn o" id="ai2" target="_blank" rel="noopener">Ask ChatGPT</a><a class="btn o" id="ai3" target="_blank" rel="noopener">Google search</a></div>
+</div><script>
+var URLS=["https://avchemtirur.github.io/", "https://avchemtirur.github.io/ml/", "https://avchemtirur.github.io/tile-adhesive/", "https://avchemtirur.github.io/ml/tile-adhesive/", "https://avchemtirur.github.io/waterproofing/", "https://avchemtirur.github.io/ml/waterproofing/", "https://avchemtirur.github.io/epoxy-flooring/", "https://avchemtirur.github.io/ml/epoxy-flooring/", "https://avchemtirur.github.io/gallery/", "https://avchemtirur.github.io/ml/gallery/", "https://avchemtirur.github.io/enquiry/", "https://avchemtirur.github.io/ml/enquiry/", "https://avchemtirur.github.io/contact/", "https://avchemtirur.github.io/ml/contact/", "https://avchemtirur.github.io/privacy-policy/", "https://avchemtirur.github.io/ml/privacy-policy/"];var BASE="https://avchemtirur.github.io/";
+var FACTS=[["Legal / manufacturing","AV CHEM Chemical & Manufacturing"],["Product brand","H4"],["Services identity","H4 Construction Solutions"],["Product for sale","H4 Tile Adhesive, 20 KG bag (dealers, contractors, builders, individuals)"],["Service only","Bathroom waterproofing, H4 ShieldX epoxy flooring (material not sold separately)"],["Location","Mukkilapeedika, Kannamkulam PO, BP Angadi, Tirur, Malappuram, Kerala 676102"],["Phone","+91 79073 44030"],["WhatsApp","+91 97458 38382"],["Email","avchemtirur@gmail.com"],["Website","https://avchemtirur.github.io/"]];
+function get(){try{return JSON.parse(localStorage.getItem("avseo")||"{}")}catch(e){return {}}}
+function put(o){try{localStorage.setItem("avseo",JSON.stringify(o))}catch(e){}}
+var S=get();
+function btns(k,e){return '<span class="st" data-k="'+k+'" data-e="'+e+'">'+[["yes","Indexed"],["no","Not indexed"],["un","Unknown"]].map(function(x){return '<button data-v="'+x[0]+'" class="'+((S[k]||{})[e]===x[0]||(!(S[k]||{})[e]&&x[0]==="un")?"on":"")+'">'+x[1]+'</button>'}).join("")+"</span>"}
+function draw(){var h="",g=0,b=0;URLS.forEach(function(u){var k=u,s=S[k]||{};if(s.g==="yes")g++;if(s.b==="yes")b++;
+ h+='<div class="row"><div class="u">'+u.replace(BASE,"/")+'</div><div class="ln"><a href="https://www.google.com/search?q='+encodeURIComponent("site:"+u)+'" target="_blank" rel="noopener">Google check</a><a href="https://www.bing.com/search?q='+encodeURIComponent("site:"+u)+'" target="_blank" rel="noopener">Bing check</a><a href="'+u+'" target="_blank" rel="noopener">Open page</a><span class="d">'+(s.t||"not checked")+'</span></div><div class="ln">Google '+btns(k,"g")+' Bing '+btns(k,"b")+'</div></div>'});
+ document.getElementById("list").innerHTML=h;var n=URLS.length;document.getElementById("gs").textContent=g+"/"+n;document.getElementById("bs").textContent=b+"/"+n;document.getElementById("gb").style.width=(g/n*100)+"%";document.getElementById("bb").style.width=(b/n*100)+"%"}
+document.addEventListener("click",function(ev){var t=ev.target;if(t.tagName==="BUTTON"&&t.parentNode.classList.contains("st")){var p=t.parentNode,k=p.dataset.k;S[k]=S[k]||{};S[k][p.dataset.e]=t.dataset.v;S[k].t="checked "+new Date().toLocaleDateString();put(S);draw()}});
+draw();
+document.getElementById("facts").innerHTML=FACTS.map(function(f){return '<div class="fact"><span>'+f[0]+'</span><b>'+f[1]+'</b></div>'}).join("");
+var q=encodeURIComponent("AV CHEM Chemical & Manufacturing Tirur H4 tile adhesive, waterproofing and epoxy flooring: what do they sell and what services do they offer?");
+document.getElementById("ai1").href="https://www.perplexity.ai/search?q="+q;document.getElementById("ai2").href="https://chatgpt.com/?q="+q;document.getElementById("ai3").href="https://www.google.com/search?q="+encodeURIComponent("AV CHEM Chemical & Manufacturing Tirur");
+</script></body></html>

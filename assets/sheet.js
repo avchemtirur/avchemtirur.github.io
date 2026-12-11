@@ -8,3 +8,6 @@ window.avSave = function (o) {
   for (var k in o) d[m[k] || k] = o[k];
   try { fetch(u, { method: "POST", mode: "no-cors", body: JSON.stringify(d) }); } catch (e) {}
 };
+
+/* Google reviews widget (home page). Paste the embed code from your reviews-widget provider (Elfsight, EmbedSocial, etc.) or an iframe URL between the quotes. Leave empty to show the "Write a review" buttons only. Use only widgets that show your real reviews. */
+window.AV_REVIEWS_EMBED = "";
