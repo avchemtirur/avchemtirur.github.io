@@ -614,7 +614,7 @@ h2.rv,.sechead h2,.about h2,.why h2,.cta h2,.faqs h2{clip-path:inset(0 0 100% 0)
  <div class="mt"><div class="eyebrow">H4 Product</div><h3 id="mh"></h3><p id="mp" style="color:#4b5663"></p><ul id="ml"></ul><a class="btn" id="mc" target="_blank" rel="noopener"><span>Enquire on WhatsApp</span><b>&rarr;</b></a> <a class="btn dk" id="mfull" style="margin-top:10px"><span>View full details</span><b>&rarr;</b></a></div>
 </div></div>
 
-<link rel="stylesheet" href="assets/anim.css"><script src="assets/sheet.js"></script>
+<link rel="stylesheet" href="assets/anim.css"><script src="assets/sheet.js"></script><script src="assets/lang-dict.js"></script>
 <script>
 /* ===== EDIT HERE ===== */
 var CONFIG = {
@@ -639,9 +639,10 @@ var CONFIG = {
   ]
 };
 /* ===================== */
-var LANG='en';
-var DICT={};
-function T(x){return LANG==='ml'&&DICT[x]?DICT[x]:x}
+var LANG='en',NATIVE='en';
+var DICT=window.AV_DICT||{},REV=window.AV_REV||{};
+function T(x){return LANG==='ml'?(DICT[x]||x):(REV[x]||x)}
+function L(h){if(LANG===NATIVE||/^(#|[a-z][a-z0-9+.-]*:|\/|\.\.\/|assets\/)/i.test(h))return h;return NATIVE==='en'?'ml/'+h:'../'+h}
 var $=function(s){return document.querySelector(s)};
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function img(p,alt){return p.img?'<img src="'+p.img+'" alt="'+esc(p.name)+'" onerror="this.parentNode.innerHTML=\'<span>H4</span>\'">':'<span>H4</span>'}
@@ -747,7 +748,7 @@ function openM(i){var p=CONFIG.products[i];window.__lastM=i;
   $('#mh').textContent=T(p.name);$('#mp').textContent=T(p.short);
   $('#ml').innerHTML=p.points.map(function(x){return'<li>'+esc(T(x))+'</li>'}).join('');
   $('#mc').href='https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(p.kind==='service'?'Hello H4 Construction Solutions, I would like a site inspection and details of '+p.name:'Hello AV CHEM, I would like details of '+p.name);
-  $('#mfull').href=(LANG==='ml'?'ml/':'')+p.page;
+  $('#mfull').href=L(p.page);
   $('#modal').classList.add('on')}
 $('#mx').onclick=function(){$('#modal').classList.remove('on')};
 $('#modal').onclick=function(e){if(e.target.id==='modal')$('#modal').classList.remove('on')};
@@ -756,21 +757,31 @@ $('#burger').onclick=function(){$('#menu').classList.toggle('on')};
 document.querySelectorAll('#menu a').forEach(function(a){a.onclick=function(){$('#menu').classList.remove('on')}});
 // ---- language (whole page)
 document.querySelectorAll('select option').forEach(function(o){if(!o.hasAttribute('value'))o.value=o.textContent.trim()});
-function applyLang(l){LANG=l;document.documentElement.lang=l==='ml'?'ml':'en';
-  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var t=n.parentNode&&n.parentNode.nodeName;return(t==='SCRIPT'||t==='STYLE')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}});
+function nk(x){return x.replace(/\s+/g,' ').trim()}
+function tr(k,l){return l==='ml'?DICT[k]:REV[k]}
+var ATTRS=['alt','placeholder','aria-label','title'];
+/* switch language in place: no reload, scroll position and hero animation stay as they are */
+function applyLang(l){if(l===LANG)return;LANG=l;document.documentElement.lang=l;
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var t=n.parentNode&&n.parentNode.nodeName;return(t==='SCRIPT'||t==='STYLE'||t==='NOSCRIPT')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}});
   var n,list=[];while(n=w.nextNode())list.push(n);
-  list.forEach(function(n){
-    if(l==='ml'){var raw=n.nodeValue,k=raw.replace(/\s+/g,' ').trim();
-      if(k&&DICT[k]!==undefined){if(n.__en===undefined)n.__en=raw;n.nodeValue=raw.match(/^\s*/)[0]+DICT[k]+raw.match(/\s*$/)[0]}}
-    else if(n.__en!==undefined){n.nodeValue=n.__en;n.__en=undefined}});
+  list.forEach(function(n){var raw=n.nodeValue;
+    if(l===NATIVE&&n.__o!==undefined){n.nodeValue=n.__o;n.__o=undefined;return}
+    var k=nk(raw);if(!k)return;var v=tr(k,l);
+    if(v!==undefined&&v!==k){if(n.__o===undefined&&l!==NATIVE)n.__o=raw;n.nodeValue=raw.match(/^\s*/)[0]+v+raw.match(/\s*$/)[0]}});
+  document.querySelectorAll('[alt],[placeholder],[aria-label],[title]').forEach(function(el){
+    ATTRS.forEach(function(at){if(!el.hasAttribute(at))return;el.__ao=el.__ao||{};
+      if(l===NATIVE&&el.__ao[at]!==undefined){el.setAttribute(at,el.__ao[at]);return}
+      var cur=el.getAttribute(at),v=tr(nk(cur),l);
+      if(v!==undefined&&v!==nk(cur)){if(el.__ao[at]===undefined&&l!==NATIVE)el.__ao[at]=cur;el.setAttribute(at,v)}})});
+  document.querySelectorAll('a[href]').forEach(function(a){if(a.__h===undefined)a.__h=a.getAttribute('href');a.setAttribute('href',L(a.__h))});
+  if(window.AV_TITLES&&AV_TITLES[l])document.title=AV_TITLES[l];
   $('#lang').textContent=l==='ml'?'English':'മലയാളം';
-  
   // re-render text that JS sets dynamically
   var di=[].indexOf.call($('#hdots').children,$('#hdots .on'));if(di>=0)$('#hcap').textContent=T(CONFIG.products[di].name);
   document.querySelectorAll('.tile b').forEach(function(b){if(b.dataset.done)b.textContent=T(b.dataset.v)});
   if($('#modal').classList.contains('on')&&window.__lastM!==undefined)openM(window.__lastM);
   try{localStorage.setItem('avlang',l)}catch(e){}}
-$('#lang').onclick=function(){location.href='ml/'};
+$('#lang').onclick=function(){applyLang(LANG==='ml'?'en':'ml')};
 // scroll-expand video frame
 (function(){var sec=$('#expand'),fr=$('#frame'),v=$('#fvid'),stick=sec.querySelector('.stick'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
   function lerp(a,b,t){return a+(b-a)*t}
