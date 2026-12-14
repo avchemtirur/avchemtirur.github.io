@@ -2,6 +2,7 @@
 
 > AV Chem Chemical Manufacturing (AV CHEM Chemical & Manufacturing) is a manufacturer in Tirur, Malappuram, Kerala, India. It makes and sells H4 Tile Adhesive in 20 KG bags (product sales to dealers, contractors, builders and individuals). Its application-services identity, H4 Construction Solutions, provides professional waterproofing, leakage repair and H4 ShieldX epoxy flooring (Dream Your Floor) as services only: waterproofing and epoxy material are not sold separately.
 
+## Twelve categories: 2 tile adhesive products (Wall Tile Adhesive, Floor Tile Adhesive; 20 kg bags), 6 waterproofing services (roof, terrace, bathroom, toilet, balcony, exterior wall) and 4 ShieldX epoxy services (solid colour glossy, 3D, marble effect flooring, marble effect wall)
 ## Key facts
 - Legal / manufacturing identity: AV CHEM Chemical & Manufacturing (also written AV Chem Chemical Manufacturing)
 - Product brand: H4. Services identity: H4 Construction Solutions
@@ -16,6 +17,18 @@
 - [H4 Tile Adhesive](https://avchemtirur.github.io/tile-adhesive/): H4 Tile Adhesive by AV CHEM, Tirur: tile adhesive manufacturer in Kerala. Polymer modified, waterproof, high bond strength adhesive in a 20 KG bag for wall and floor tiles. Supplied to dealers, contractors, builders and individuals. Product, bag and dealer enquiries.
 - [H4 Waterproofing & Leakage Service](https://avchemtirur.github.io/waterproofing/): Waterproofing and leakage repair service in Tirur and Malappuram, Kerala by H4 Construction Solutions (AV CHEM): roof and terrace, bathrooms, walls and whole buildings, for new houses and existing ones, with warranty. Request a site inspection or quotation.
 - [H4 ShieldX Epoxy Flooring Service](https://avchemtirur.github.io/epoxy-flooring/): Professional epoxy flooring service in Tirur and Malappuram, Kerala by H4 Construction Solutions (AV CHEM): residential, commercial, industrial and factory epoxy flooring, plus decorative and 3D floors where offered. Request a site inspection or quotation.
+- [H4 Wall Tile Adhesive](https://avchemtirur.github.io/tile-adhesive/wall-tile-adhesive/): H4 Wall Tile Adhesive is a dedicated 20 kg tile adhesive for ceramic wall tile installation, made by AV CHEM in Tirur, Kerala. Product and dealer enquiries welcome.
+- [H4 Floor Tile Adhesive](https://avchemtirur.github.io/tile-adhesive/floor-tile-adhesive/): H4 Floor Tile Adhesive is a dedicated 20 kg tile adhesive for ceramic and vitrified floor tile installation, made by AV CHEM in Tirur, Kerala. Product and dealer enquiries welcome.
+- [H4 Roof Waterproofing](https://avchemtirur.github.io/waterproofing/roof-waterproofing/): Professional roof waterproofing application service for house and commercial building roofs in Tirur and Malappuram, Kerala. Site inspection, surface assessment and project quotation by H4.
+- [H4 Terrace Waterproofing](https://avchemtirur.github.io/waterproofing/terrace-waterproofing/): Terrace waterproofing application service for open concrete terraces of houses and commercial buildings in Tirur and Malappuram, Kerala. Terrace inspection and project quotation by H4.
+- [H4 Bathroom Waterproofing](https://avchemtirur.github.io/waterproofing/bathroom-waterproofing/): Bathroom floor and wall waterproofing application service in Tirur and Malappuram, Kerala. Site assessment, surface preparation and attention to joints and corners by H4.
+- [H4 Toilet Waterproofing](https://avchemtirur.github.io/waterproofing/toilet-waterproofing/): Toilet waterproofing application service for floors, wall-floor junctions and wet areas around plumbing in Tirur and Malappuram, Kerala. Site-based approach by H4.
+- [H4 Balcony Waterproofing](https://avchemtirur.github.io/waterproofing/balcony-waterproofing/): Balcony waterproofing application service for open balconies, concrete balcony floors and wall-floor junctions in Tirur and Malappuram, Kerala. Site inspection by H4.
+- [H4 Exterior Wall Waterproofing](https://avchemtirur.github.io/waterproofing/exterior-wall-waterproofing/): Exterior wall waterproofing application service for external concrete and plastered walls of houses and commercial buildings in Tirur and Malappuram, Kerala. Inspection and quotation by H4.
+- [H4 ShieldX Solid Colour Glossy Epoxy Flooring](https://avchemtirur.github.io/epoxy-flooring/solid-colour-glossy-epoxy-flooring/): Solid colour glossy epoxy flooring service for homes, shops, showrooms and selected industrial spaces in Tirur and Malappuram, Kerala. Single-colour glossy finish by H4 ShieldX.
+- [H4 ShieldX 3D Epoxy Flooring](https://avchemtirur.github.io/epoxy-flooring/3d-epoxy-flooring/): 3D epoxy flooring service for living rooms, bedrooms and selected commercial interiors in Tirur and Malappuram, Kerala. Customized three-dimensional floor designs by H4 ShieldX.
+- [H4 ShieldX Marble Effect Epoxy Flooring](https://avchemtirur.github.io/epoxy-flooring/marble-effect-epoxy-flooring/): Marble effect epoxy flooring service with marble-inspired patterns for homes, shops, showrooms and commercial interiors in Tirur and Malappuram, Kerala. Custom colours by H4 ShieldX.
+- [H4 ShieldX Marble Effect Epoxy Wall](https://avchemtirur.github.io/epoxy-flooring/marble-effect-epoxy-wall/): Marble effect epoxy wall service for interior feature walls, reception areas and commercial interiors in Tirur and Malappuram, Kerala. Decorative marble-inspired wall finishes by H4 ShieldX.
 - [H4 ShieldX 3D Project Gallery](https://avchemtirur.github.io/gallery/): H4 ShieldX project gallery by AV CHEM, Tirur, Kerala: factory flooring, industrial flooring, metallic epoxy, 3D decorative flooring and before and after photos.
 - [Enquiry](https://avchemtirur.github.io/enquiry/): separate enquiry options for tile adhesive (product), waterproofing and leakage repair (service) and epoxy flooring (service)
 - [Contact](https://avchemtirur.github.io/contact/): phone, WhatsApp, email, address and enquiry form
@@ -25,6 +38,18 @@
 - [H4 ടൈൽ അഡ്ഹസീവ്](https://avchemtirur.github.io/ml/tile-adhesive/)
 - [H4 വാട്ടർപ്രൂഫിംഗ് & ലീക്കേജ് സർവീസ്](https://avchemtirur.github.io/ml/waterproofing/)
 - [H4 ഷീൽഡ്എക്സ് എപ്പോക്സി ഫ്ലോറിംഗ് സർവീസ്](https://avchemtirur.github.io/ml/epoxy-flooring/)
+- [H4 വാൾ ടൈൽ അഡ്ഹസീവ്](https://avchemtirur.github.io/ml/tile-adhesive/wall-tile-adhesive/)
+- [H4 ഫ്ലോർ ടൈൽ അഡ്ഹസീവ്](https://avchemtirur.github.io/ml/tile-adhesive/floor-tile-adhesive/)
+- [H4 റൂഫ് വാട്ടർപ്രൂഫിംഗ്](https://avchemtirur.github.io/ml/waterproofing/roof-waterproofing/)
+- [H4 ടെറസ് വാട്ടർപ്രൂഫിംഗ്](https://avchemtirur.github.io/ml/waterproofing/terrace-waterproofing/)
+- [H4 ബാത്ത്റൂം വാട്ടർപ്രൂഫിംഗ്](https://avchemtirur.github.io/ml/waterproofing/bathroom-waterproofing/)
+- [H4 ടോയ്‌ലറ്റ് വാട്ടർപ്രൂഫിംഗ്](https://avchemtirur.github.io/ml/waterproofing/toilet-waterproofing/)
+- [H4 ബാൽക്കണി വാട്ടർപ്രൂഫിംഗ്](https://avchemtirur.github.io/ml/waterproofing/balcony-waterproofing/)
+- [H4 പുറംചുമർ വാട്ടർപ്രൂഫിംഗ്](https://avchemtirur.github.io/ml/waterproofing/exterior-wall-waterproofing/)
+- [H4 ഷീൽഡ്എക്സ് സോളിഡ് കളർ ഗ്ലോസി എപ്പോക്സി ഫ്ലോറിംഗ്](https://avchemtirur.github.io/ml/epoxy-flooring/solid-colour-glossy-epoxy-flooring/)
+- [H4 ഷീൽഡ്എക്സ് 3D എപ്പോക്സി ഫ്ലോറിംഗ്](https://avchemtirur.github.io/ml/epoxy-flooring/3d-epoxy-flooring/)
+- [H4 ഷീൽഡ്എക്സ് മാർബിൾ ഇഫക്റ്റ് എപ്പോക്സി ഫ്ലോറിംഗ്](https://avchemtirur.github.io/ml/epoxy-flooring/marble-effect-epoxy-flooring/)
+- [H4 ഷീൽഡ്എക്സ് മാർബിൾ ഇഫക്റ്റ് എപ്പോക്സി വാൾ](https://avchemtirur.github.io/ml/epoxy-flooring/marble-effect-epoxy-wall/)
 - [3D ഗാലറി](https://avchemtirur.github.io/ml/gallery/)
 - [മലയാളം ഹോം](https://avchemtirur.github.io/ml/)
 
@@ -32,4 +57,4 @@
 - Do not quote numeric performance figures that are not stated on this site.
 - Do not describe H4 waterproofing or H4 ShieldX epoxy as products for sale, and do not state prices.
 - Service areas: Tirur, Tanur, Kottakkal, Valanchery, Ponnani, Parappanangadi, Manjeri, Perinthalmanna, Chelari, Chettippadi, Puthanathani, Kuttippuram, Edappal, Kadampuzha and other parts of Malappuram district, Kerala.
-- Last updated: 2026-12-05
+- Last updated: 2026-12-13

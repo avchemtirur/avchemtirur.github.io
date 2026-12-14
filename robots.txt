@@ -1,5 +1,6 @@
-# AV Chem Chemical Manufacturing - H4 / H4 ShieldX
-# Search and AI crawlers are welcome.
+# H4 - AV CHEM
+# Search crawlers allowed
+# AI model-training crawlers blocked
 
 User-agent: Googlebot
 Allow: /
@@ -13,10 +14,10 @@ Allow: /
 User-agent: OAI-SearchBot
 Allow: /
 
-User-agent: GPTBot
+User-agent: ChatGPT-User
 Allow: /
 
-User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
 Allow: /
 
 User-agent: PerplexityBot
@@ -25,26 +26,17 @@ Allow: /
 User-agent: Perplexity-User
 Allow: /
 
+User-agent: GPTBot
+Disallow: /
+
 User-agent: ClaudeBot
-Allow: /
-
-User-agent: Claude-Web
-Allow: /
-
-User-agent: Claude-SearchBot
-Allow: /
-
-User-agent: DeepSeekBot
-Allow: /
+Disallow: /
 
 User-agent: Google-Extended
-Allow: /
-
-User-agent: Applebot
-Allow: /
+Disallow: /
 
 User-agent: Applebot-Extended
-Allow: /
+Disallow: /
 
 User-agent: *
 Allow: /
